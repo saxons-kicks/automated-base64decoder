@@ -1,0 +1,24 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "label": "Silent no-op on form-field selections",
+      "severity": "non-blocking",
+      "confidence": "confirmed",
+      "detail": "getSelectionInfo() returns null when the selection rect collapses to zero size, skipping Base64 selected inside some <input>/<textarea> contexts. Fails closed (no tooltip) but may surface to users as 'it doesn't work in text boxes'. Confirm acceptable or add a fallback anchor."
+    },
+    {
+      "label": "Mixed-alphabet acceptance in charset regex",
+      "severity": "non-blocking",
+      "confidence": "possible",
+      "detail": "The charset regex ^[A-Za-z0-9+/\\-_]+={0,2}$ accepts a single token mixing standard (+/) and URL-safe (-_) characters, which no real encoder emits. Harmless permissiveness (normalization maps both to standard before atob); optionally tighten into two alternatives."
+    },
+    {
+      "label": "No automated UI coverage",
+      "severity": "non-blocking",
+      "confidence": "confirmed",
+      "detail": "Tooltip rendering, positioning, button actions, and clipboard paths have no automated test and rely on the documented manual smoke test. Inherent to a no-build MV3 extension in a browserless environment; the decode algorithm itself is covered by a Node replica."
+    }
+  ],
+  "reviewDoc": "c:\\projetos\\fork\\automated-base64decoder\\.agents\\tasks\\review.md"
+}
